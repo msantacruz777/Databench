@@ -7,7 +7,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 0,
       name: 'TypeDB',
-      url: 'https://typedb.com',
+      url: 'https://typedb.com/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center gap-2">
           <svg className="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -29,7 +30,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 1,
       name: 'FarmOp CAPITAL',
-      url: 'https://www.farmopcapital.com',
+      url: 'https://www.farmop.com/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center gap-2">
           <svg className="w-6 h-7 shrink-0" viewBox="0 0 32 36" fill="none" aria-hidden="true">
@@ -53,7 +55,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 2,
       name: 'PEMECO CONSULTING',
-      url: 'https://www.pemeco.com',
+      url: 'https://pemeco.com/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -68,7 +71,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 3,
       name: 'NetFoundry',
-      url: 'https://netfoundry.io',
+      url: 'https://netfoundry.io/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -83,7 +87,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 4,
       name: 'Sylphina Solutions',
-      url: 'https://sylphinasolutions.com',
+      url: 'https://www.sylphinasolutions.com/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -98,7 +103,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 5,
       name: 'Multilateral Accountability Associates',
-      url: 'https://multilateralaccountability.com',
+      url: 'https://www.multilateralaccountability.ai/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -113,7 +119,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 6,
       name: 'Settlement Infrastructure',
-      url: 'https://settlementinfrastructure.com',
+      url: 'https://settlementinfra.io/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -128,7 +135,8 @@ export const PartnershipSection: React.FC = () => {
     {
       id: 7,
       name: 'CAN Health Network',
-      url: 'https://canhealthnetwork.ca',
+      url: 'https://canhealthnetwork.ca/',
+      clickable: true,
       renderLogo: () => (
         <div className="flex items-center justify-center">
           <img
@@ -185,18 +193,38 @@ export const PartnershipSection: React.FC = () => {
                 aria-hidden={copyIndex === 1 ? true : undefined}
                 className="flex items-center gap-5 pr-5 shrink-0"
               >
-                {partners.map((partner) => (
-                  <div
-                    key={`${copyIndex}-${partner.id}`}
-                    className="relative w-[200px] sm:w-[220px] shrink-0 p-[1.5px] rounded-2xl bg-gradient-to-br from-slate-200/80 via-slate-100 to-slate-200/80 shadow-[0_6px_20px_rgba(15,23,42,0.03)] select-none"
-                  >
+                {partners.map((partner) => {
+                  const cardInner = (
                     <div className="bg-white rounded-[calc(1rem-1.5px)] h-24 px-5 flex items-center justify-center relative overflow-hidden">
-                      <div>
-                        {partner.renderLogo()}
-                      </div>
+                      <div>{partner.renderLogo()}</div>
                     </div>
-                  </div>
-                ))}
+                  );
+
+                  if (partner.clickable) {
+                    return (
+                      <a
+                        key={`${copyIndex}-${partner.id}`}
+                        href={partner.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={partner.name}
+                        tabIndex={copyIndex === 1 ? -1 : undefined}
+                        className="block relative w-[200px] sm:w-[220px] shrink-0 p-[1.5px] rounded-2xl bg-gradient-to-br from-slate-200/80 via-slate-100 to-slate-200/80 hover:from-emerald-300/70 hover:via-slate-200 hover:to-blue-300/70 shadow-[0_6px_20px_rgba(15,23,42,0.03)] hover:shadow-[0_10px_24px_rgba(15,23,42,0.08)] transition-all duration-200 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                      >
+                        {cardInner}
+                      </a>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={`${copyIndex}-${partner.id}`}
+                      className="relative w-[200px] sm:w-[220px] shrink-0 p-[1.5px] rounded-2xl bg-gradient-to-br from-slate-200/80 via-slate-100 to-slate-200/80 shadow-[0_6px_20px_rgba(15,23,42,0.03)] select-none"
+                    >
+                      {cardInner}
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </div>
