@@ -297,6 +297,14 @@ const LinkedInSection = () => {
       url: "https://www.linkedin.com/posts/data-bench_your-erp-isnt-30-years-old-your-operating-activity-7520906000816676865-nl8H?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAfTR_wBBByb0C7UERxOLxKheF6sLNa6Wx4"
     },
     { 
+      id: 21, 
+      badge: "Latest news",
+      title: "Data Bench at Ai Everything Abu Dhabi",
+      text: "Great to see Dr. Lway Nackasha representing Data Bench at Ai Everything Abu Dhabi—an exciting space for innovation, collaboration, and conversations shaping the future of AI, enterprise data, and strategic partnerships across the GCC.",
+      image: "/ai_everything_abu_dhabi.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7516867408742023170"
+    },
+    { 
       id: 12, 
       badge: "Latest news",
       title: "Connecting Enterprise Data to Decisions That Drive Business Value",
@@ -473,7 +481,7 @@ const LinkedInSection = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
-                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
+                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 || post.id === 21 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
