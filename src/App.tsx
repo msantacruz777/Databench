@@ -241,6 +241,46 @@ const LinkedInSection = () => {
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7531072000585428994"
     },
     { 
+      id: 16, 
+      badge: "Latest news",
+      title: "The Road to AI: Connected, Trusted, and Secure Data",
+      text: "AI readiness begins with the right infrastructure. Organizations need well-structured, accessible, and governed information—connecting fragmented systems and creating meaningful context so data can be trusted and used effectively for enterprise AI.",
+      image: "/road_to_ai_data.jpg",
+      url: "https://www.linkedin.com/posts/data-bench_data-bench-intelligent-data-platform-for-activity-7529224666549248000-xLI4"
+    },
+    { 
+      id: 17, 
+      badge: "Latest news",
+      title: "Strategic Partnership: Data Bench & Multilateral Accountability Associates",
+      text: "We are pleased to announce our partnership with Multilateral Accountability Associates, uniting governance expertise with connected data, AI, and knowledge-based technologies to strengthen data-driven decision-making and institutional accountability.",
+      image: "/maa_partnership_post.jpg",
+      url: "https://www.linkedin.com/posts/data-bench_strategicpartnership-digitaltransformation-activity-7526675404107984896-zRIU"
+    },
+    { 
+      id: 18, 
+      badge: "Latest news",
+      title: "Gartner 2027 Trends: AI Context Platforms & Semantic Layers",
+      text: "Context is the missing link between data and AI. Gartner highlights AI Context Platforms, semantic layers, and knowledge graphs as essential to helping AI agents achieve up to 80% higher accuracy and up to 60% lower costs.",
+      image: "/gartner_ai_context.jpg",
+      url: "https://www.linkedin.com/posts/data-bench_gartner-identifies-the-top-strategic-technology-activity-7525970105810296832-0hvh"
+    },
+    { 
+      id: 19, 
+      badge: "Latest news",
+      title: "Meet Tucker Grant — Chief Revenue Officer at Data Bench",
+      text: "Tucker Grant leads Data Bench's go-to-market strategy, revenue growth, and client success—bringing over 15 years of enterprise tech experience across SaaS, AI, cybersecurity, and data solutions to help enterprises turn data chaos into AI-ready clarity in weeks.",
+      image: "/tucker_grant.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7524136246600908800"
+    },
+    { 
+      id: 20, 
+      badge: "Latest news",
+      title: "One Customer, Multiple Records, One Trusted View",
+      text: "How many versions of the same customer exist across your systems? Data Bench helps organizations identify duplicates, harmonize scattered records across databases and ERPs, and create a unified Golden Record for analytics and AI.",
+      image: "/golden_record_unification.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7523435367254102016"
+    },
+    { 
       id: 14, 
       badge: "Latest news",
       title: "Dubai AI Festival: Transforming Fragmented Data into a Foundation for AI",
@@ -433,7 +473,7 @@ const LinkedInSection = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
-                      className={`w-full h-full object-cover ${post.id === 15 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
+                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
