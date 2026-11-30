@@ -145,7 +145,7 @@ export const PartnershipSection: React.FC = () => {
   return (
     <section
       id="partnership"
-      className="py-16 bg-white relative overflow-hidden border-t border-slate-100"
+      className="pt-10 pb-16 bg-white relative overflow-hidden border-t border-slate-100"
     >
       {/* Signature Site Ambient Background Glows */}
       <div className="absolute top-0 right-0 w-[45%] h-[55%] bg-emerald-50/50 blur-[120px] rounded-full pointer-events-none" />

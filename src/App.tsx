@@ -44,6 +44,7 @@ import { ResultSection } from './components/ResultSection';
 import { SecuritySection } from './components/SecuritySection';
 import { BenchLogo } from './components/BenchLogo';
 import { PartnershipSection } from './components/PartnershipSection';
+import { DiscoveryLeadPage } from './components/DiscoveryLeadPage';
 
 
 // --- Components ---
@@ -232,16 +233,32 @@ const LinkedInSection = () => {
 
   const posts = [
     { 
+      id: 15, 
+      badge: "Latest news",
+      title: "Data Bench & NetFoundry: Zero Trust Connectivity for AI-Ready Data",
+      text: "AI-ready data has to be secure data. Through our collaboration with NetFoundry, we are bringing Zero Trust connectivity into the Data Bench platform—authenticating and authorizing every endpoint to deliver context, governance, and security at every layer.",
+      image: "/zero_trust_data_connectivity.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7531072000585428994"
+    },
+    { 
       id: 14, 
-      badge: "This week",
+      badge: "Latest news",
       title: "Dubai AI Festival: Transforming Fragmented Data into a Foundation for AI",
       text: "Dr. Lway Nackasha attended the Dubai AI Festival, exploring the latest conversations and innovations shaping the future of AI. As organizations accelerate AI adoption, Data Bench helps transform fragmented data into a connected, reliable foundation for AI through data modernization, Semantic Layers, and Knowledge Graphs.",
       image: "/dubai_ai_festival_2.jpg",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7521603461910659072"
     },
     { 
+      id: 13, 
+      badge: "Latest news",
+      title: "Your ERP Isn't 30 Years Old — Your Operating Activity Is",
+      text: "Enterprises frequently blame legacy ERPs for operational friction, but the real challenge lies in disconnected workflows and fragmented data models. By building an intelligent data layer over core transactional systems, organizations can modernize operating activities, unlock cross-functional intelligence, and drive scalable enterprise agility.",
+      image: "/semantic_layer.jpg",
+      url: "https://www.linkedin.com/posts/data-bench_your-erp-isnt-30-years-old-your-operating-activity-7520906000816676865-nl8H?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAfTR_wBBByb0C7UERxOLxKheF6sLNa6Wx4"
+    },
+    { 
       id: 12, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Connecting Enterprise Data to Decisions That Drive Business Value",
       text: "Organizations collect data across multiple systems, but turning it into meaningful business insights requires understanding the context behind it. Building a stronger foundation for AI starts with connecting and contextualizing enterprise data around real business processes, customer relationships, and organizational goals.",
       image: "/business_understanding_ai.jpg",
@@ -249,23 +266,15 @@ const LinkedInSection = () => {
     },
     { 
       id: 11, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Meet Reza Babaee — Technology & R&D Leader",
       text: "Meet Reza Babaee, Ph.D. — Technology & R&D Leader at Data Bench. Reza specializes in data integration, knowledge graphs, entity resolution, and NLP, connecting structured and unstructured data with large language models to turn complex enterprise data into actionable insights.",
       image: "/reza_babaee.jpg",
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7515808770850230272"
     },
     { 
-      id: 13, 
-      badge: "Last week",
-      title: "Your ERP Isn't 30 Years Old — Your Operating Activity Is",
-      text: "Enterprises frequently blame legacy ERPs for operational friction, but the real challenge lies in disconnected workflows and fragmented data models. By building an intelligent data layer over core transactional systems, organizations can modernize operating activities, unlock cross-functional intelligence, and drive scalable enterprise agility.",
-      image: "/semantic_layer.jpg",
-      url: "https://www.linkedin.com/posts/data-bench_your-erp-isnt-30-years-old-your-operating-activity-7520906000816676865-nl8H?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAfTR_wBBByb0C7UERxOLxKheF6sLNa6Wx4"
-    },
-    { 
       id: 10, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Data Bench: Intelligent Data Platform",
       text: "Enterprises face critical challenges with disconnected databases, fragmented data sources, and missing context. Our Intelligent Data Platform integrates and harmonizes structured and unstructured assets, preparing organizations with reliable, context-rich data ready for next-generation AI.",
       image: "/intelligent_data_platform.jpg",
@@ -273,7 +282,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 9, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Infusing Business Strategy with Data Analytics",
       text: "Unlocking true competitive advantage requires more than just collecting data—it demands infusing your business strategy with robust, governed data analytics. We help companies integrate strategic decision frameworks into modern data systems, empowering leaders with clear, context-rich intelligence that drives long-term growth.",
       image: "/business_strategy_analytics.jpg",
@@ -281,7 +290,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 8, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Data Modernization & AI Governance",
       text: "Enterprise AI adoption demands a trustworthy, secure, and governed data foundation. We help organizations modernize their infrastructure to establish precise data governance, preparing disparate data sources for secure, scale-ready AI integration.",
       image: "/data_modernization_governance.jpg",
@@ -289,7 +298,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 6, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Why do AI Agents fail inside enterprises?",
       text: "Building the agent is often the easy part but challenge comes from disconnected data, unclear workflows, limited governance, and low adoption across teams. AI agents need context, access to reliable information, and processes they can operate within.",
       image: "/ai_ready_data.png",
@@ -297,7 +306,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 0, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Data Bench: Intelligent Data Platform for AI-Ready Data",
       text: "We are excited to launch our new website! Guided by our belief that great decisions come from more than data—they come from understanding context—we help organizations integrate, harmonize, and transform fragmented information.",
       image: "/intelligent_data.png",
@@ -305,7 +314,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 2, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Toronto Tech Week: Homecoming",
       text: "The Data Bench team heard from an exceptional lineup of Canadian founders and technology leaders at Toronto Tech Week Homecoming, highlighting the scalable global tech transformation and resilient leadership shaping the future of innovation.",
       image: "/toronto_tech_week.png",
@@ -313,7 +322,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 1, 
-      badge: "Last week",
+      badge: "Latest news",
       title: "Toronto Tech Week: Meet the Funds",
       text: "Toronto Tech Week is here and the energy is inspiring! Our CEO Matthew Linton joined the conversation at Meet the Funds to connect with the ambitious and fast-moving Canadian tech ecosystem.",
       image: "/meet_the_funds.png",
@@ -321,7 +330,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 3, 
-      badge: "1 week ago",
+      badge: "Latest news",
       title: "Golden Records vs Multiple Customer Versions in MDM",
       text: "As AI adoption grows, trusted data foundations are key. Golden Records help create a unified, trusted view across the enterprise, overcoming duplicate customer records and disconnected systems to enable smarter and faster decision-making.",
       image: "/golden_records.png",
@@ -329,7 +338,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 4, 
-      badge: "1 week ago",
+      badge: "Latest news",
       title: "Data Modernization for Enterprise AI Success",
       text: "Enterprise AI success depends on one thing: trusted, connected, and governed data. We help organizations modernize and activate their data through stable, semantic-first architectures to move efficiently from data chaos to structural clarity.",
       image: "/nextpost.png",
@@ -337,7 +346,7 @@ const LinkedInSection = () => {
     },
     { 
       id: 5, 
-      badge: "2 weeks ago",
+      badge: "Latest news",
       title: "AI Effectiveness Depends on Data Quality and Governance",
       text: "AI is only as effective as the data behind it. Fragmented systems, outdated records, and disconnected information make scaling much harder than expected. The companies advancing fastest are investing in data quality, governance, and structure first, building the foundation that allows AI to deliver meaningful outcomes at scale.",
       image: "/lastpost.png",
@@ -358,7 +367,7 @@ const LinkedInSection = () => {
   };
 
   return (
-    <section id="media" className="pt-16 pb-20 bg-white">
+    <section id="media" className="pt-16 pb-6 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="flex flex-col items-start gap-4">
@@ -424,7 +433,7 @@ const LinkedInSection = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" 
+                      className={`w-full h-full object-cover ${post.id === 15 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
@@ -571,7 +580,54 @@ const FinalSection = () => {
 
 // --- Main App ---
 
+function isDiscoveryRoute(path: string, hash: string): boolean {
+  const normalizedPath = path.replace(/\/+$/, '').toLowerCase() || '/';
+  const normalizedHash = hash.replace(/^#\/?|\/+$/g, '').toLowerCase();
+  return (
+    normalizedPath === '/dicovery' ||
+    normalizedPath === '/discovery' ||
+    normalizedHash === 'dicovery' ||
+    normalizedHash === 'discovery'
+  );
+}
+
 export default function App() {
+  const [isDiscovery, setIsDiscovery] = useState(() =>
+    typeof window !== 'undefined'
+      ? isDiscoveryRoute(window.location.pathname, window.location.hash)
+      : false
+  );
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setIsDiscovery(
+        isDiscoveryRoute(window.location.pathname, window.location.hash)
+      );
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = isDiscovery
+      ? 'Data Bench | Book a Discovery Call'
+      : 'Data Bench';
+  }, [isDiscovery]);
+
+  const navigateTo = (targetPath: string) => {
+    window.history.pushState({}, '', targetPath);
+    setIsDiscovery(isDiscoveryRoute(targetPath, ''));
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  if (isDiscovery) {
+    return <DiscoveryLeadPage onNavigateHome={() => navigateTo('/')} />;
+  }
+
   return (
     <div className="min-h-screen bg-white font-sans text-emerald-950 selection:bg-emerald-200 selection:text-emerald-900">
       <Navbar />
@@ -588,7 +644,7 @@ export default function App() {
         <FinalSection />
       </main>
 
-      <Footer />
+      <Footer onOpenDiscovery={() => navigateTo('/dicovery')} />
     </div>
   );
 }
