@@ -233,6 +233,14 @@ const LinkedInSection = () => {
 
   const posts = [
     { 
+      id: 22, 
+      badge: "Latest news",
+      title: "Strategic Partnership: Data Bench & Settlement Infrastructure",
+      text: "AI-ready data. Evidence you can stand behind. Through our partnership with Settlement Infrastructure, we bring together Data Bench's data context capabilities with independently verifiable Evidence Rails so teams and auditors can recover and defend critical decisions across finance, compliance, and AI governance.",
+      image: "/settlement_partnership_post.jpg",
+      url: "https://www.linkedin.com/posts/data-bench_datagovernance-aireadydata-finance-activity-7533546354745303041-vbsU"
+    },
+    { 
       id: 15, 
       badge: "Latest news",
       title: "Data Bench & NetFoundry: Zero Trust Connectivity for AI-Ready Data",
@@ -481,7 +489,7 @@ const LinkedInSection = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
-                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 || post.id === 21 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
+                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 || post.id === 21 || post.id === 22 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
