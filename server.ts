@@ -48,6 +48,10 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 }
 
+function readEnv(name: string): string {
+  return (process.env[name] || '').trim().replace(/^['"]|['"]$/g, '');
+}
+
 interface ResolvedEmailConfig {
   provider: 'resend' | 'smtp' | null;
   resendApiKey: string;
@@ -57,21 +61,18 @@ interface ResolvedEmailConfig {
   smtpUser: string;
   smtpPass: string;
   fromAddress: string;
+  recipientEmail: string;
 }
 
 function getEmailConfig(): ResolvedEmailConfig {
   const requestedService = (
-    process.env.EMAIL_SERVICE ||
-    process.env.EMAIL_PROVIDER ||
-    ''
-  )
-    .trim()
-    .toLowerCase();
+    readEnv('EMAIL_SERVICE') || readEnv('EMAIL_PROVIDER')
+  ).toLowerCase();
 
-  const rawResendKey = (process.env.RESEND_API_KEY || '').trim();
-  const rawSmtpHost = (process.env.SMTP_HOST || '').trim();
-  const rawSmtpUser = (process.env.SMTP_USER || '').trim();
-  const rawSmtpPass = (process.env.SMTP_PASS || '').trim();
+  const rawResendKey = readEnv('RESEND_API_KEY') || readEnv('EMAIL_API_KEY');
+  const rawSmtpHost = readEnv('SMTP_HOST');
+  const rawSmtpUser = readEnv('SMTP_USER');
+  const rawSmtpPass = readEnv('SMTP_PASS');
 
   const looksLikeResend =
     requestedService === 'resend' ||
@@ -85,25 +86,26 @@ function getEmailConfig(): ResolvedEmailConfig {
   const smtpPass = rawSmtpPass || (looksLikeResend ? rawResendKey : '');
 
   const defaultPort = smtpHost === 'smtp.resend.com' ? 465 : 587;
-  const smtpPort = Number(process.env.SMTP_PORT || defaultPort);
+  const smtpPort = Number(readEnv('SMTP_PORT') || defaultPort);
+  const smtpSecureEnv = readEnv('SMTP_SECURE').toLowerCase();
   const smtpSecure =
-    process.env.SMTP_SECURE === 'true' ||
-    (process.env.SMTP_SECURE !== 'false' && smtpPort === 465);
+    smtpSecureEnv === 'true' ||
+    (smtpSecureEnv !== 'false' && smtpPort === 465);
 
-  const explicitFrom = (
-    process.env.RESEND_FROM ||
-    process.env.SMTP_FROM ||
-    process.env.EMAIL_FROM ||
-    ''
-  ).trim();
+  const explicitFrom =
+    readEnv('RESEND_FROM') || readEnv('SMTP_FROM') || readEnv('EMAIL_FROM');
 
   const defaultFrom = looksLikeResend
-    ? 'Data Bench Discovery <onboarding@resend.dev>'
+    ? 'Data Bench Discovery <discovery@databench.co>'
     : smtpUser.includes('@')
       ? `"Data Bench" <${smtpUser}>`
       : 'Data Bench Discovery <onboarding@resend.dev>';
 
   const fromAddress = explicitFrom || defaultFrom;
+  const recipientEmail =
+    readEnv('RESEND_TO') ||
+    readEnv('LEAD_RECIPIENT_EMAIL') ||
+    LEAD_RECIPIENT_EMAIL;
 
   let provider: 'resend' | 'smtp' | null = null;
   if (requestedService === 'smtp' && smtpHost && smtpUser && smtpPass) {
@@ -123,6 +125,7 @@ function getEmailConfig(): ResolvedEmailConfig {
     smtpUser,
     smtpPass,
     fromAddress,
+    recipientEmail,
   };
 }
 
@@ -212,7 +215,7 @@ async function sendLeadEmail(lead: LeadEmailPayload): Promise<void> {
       },
       body: JSON.stringify({
         from: fromAddress,
-        to: [LEAD_RECIPIENT_EMAIL],
+        to: [cfg.recipientEmail],
         reply_to: safeReplyTo,
         subject,
         html: htmlBody,
@@ -264,7 +267,7 @@ async function sendLeadEmail(lead: LeadEmailPayload): Promise<void> {
     try {
       await transporter.sendMail({
         from: cfg.fromAddress,
-        to: LEAD_RECIPIENT_EMAIL,
+        to: cfg.recipientEmail,
         replyTo: safeReplyTo,
         subject,
         text: textBody,
@@ -276,7 +279,7 @@ async function sendLeadEmail(lead: LeadEmailPayload): Promise<void> {
       if (cfg.fromAddress !== defaultSandboxFrom && msg.toLowerCase().includes('not verified')) {
         await transporter.sendMail({
           from: defaultSandboxFrom,
-          to: LEAD_RECIPIENT_EMAIL,
+          to: cfg.recipientEmail,
           replyTo: safeReplyTo,
           subject,
           text: textBody,
