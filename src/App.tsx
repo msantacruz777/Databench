@@ -233,6 +233,22 @@ const LinkedInSection = () => {
 
   const posts = [
     { 
+      id: 24, 
+      badge: "Latest news",
+      title: "He Rebuilt His Life. Now He’s Rethinking How the World Manages Data",
+      text: "Behind Data Bench is Co-Founder and CEO Matthew Linton, whose journey has been shaped by resilience, curiosity, and challenging conventional thinking. In a recent Business Now interview, Matt shares what inspired him to build Data Bench and his vision for enterprise data and AI.",
+      image: "/matthew_linton_story.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7538654376895107072"
+    },
+    { 
+      id: 23, 
+      badge: "Latest news",
+      title: "Preparing Data Platforms for AI Agents",
+      text: "As AI agents become more autonomous, the quality of the data and context behind their decisions matters more than ever. Exploring the Latent Harness Model—how enterprise data platforms evolve to support AI agents through connected context, governance, and execution.",
+      image: "/latent_harness_ai_agents.jpg",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7536817515532947456"
+    },
+    { 
       id: 22, 
       badge: "Latest news",
       title: "Strategic Partnership: Data Bench & Settlement Infrastructure",
@@ -489,7 +505,7 @@ const LinkedInSection = () => {
                     <img 
                       src={post.image} 
                       alt={post.title} 
-                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 || post.id === 21 || post.id === 22 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
+                      className={`w-full h-full object-cover ${post.id === 15 || post.id === 16 || post.id === 17 || post.id === 18 || post.id === 19 || post.id === 20 || post.id === 21 || post.id === 22 || post.id === 23 ? 'object-center' : 'object-top'} group-hover:scale-105 transition-transform duration-700`} 
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
